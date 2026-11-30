@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.Required;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -37,7 +38,7 @@ public class UserRestController {
     @GetMapping("/{id}")
     public Optional<UserEntity> getUserById(@PathVariable @Required Long id ) {
         Optional<UserEntity> optionalUser = userRepository.findById(id);
-        optionalUser.orElseThrow(()-> new BusinessException("user not found"));
+        optionalUser.orElseThrow(()-> new BusinessException("user not found", HttpStatus.NOT_FOUND));
         return optionalUser;
     }
     @GetMapping("/search")
