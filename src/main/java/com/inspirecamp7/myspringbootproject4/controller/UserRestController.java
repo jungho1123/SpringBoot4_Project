@@ -1,12 +1,16 @@
 package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
+import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
+import org.apache.logging.log4j.core.config.plugins.validation.constraints.Required;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/users")
@@ -28,6 +32,17 @@ public class UserRestController {
     @GetMapping
     public List<UserEntity> findUsers() {
         return userRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<UserEntity> getUserById(@PathVariable @Required Long id ) {
+        Optional<UserEntity> optionalUser = userRepository.findById(id);
+        optionalUser.orElseThrow(()-> new BusinessException("user not found"));
+        return optionalUser;
+    }
+    @GetMapping("/search")
+    public List<UserEntity> searchUsers(@RequestParam @NotBlank String name) {
+        return userRepository.findByNameContaining(name);
     }
 
 
