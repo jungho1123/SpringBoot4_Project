@@ -1,8 +1,11 @@
 package com.inspirecamp7.myspringbootproject4.controller;
 
+import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -18,5 +21,9 @@ public class UserRestController {
 //        System.out.println("UserRestController  가 생성자 주입 방식으로 userRepository을 받았다 = " + userRepository.getClass().getName());
 //        this.userRepository = userRepository;
 //    }
+    @PostMapping
+    public UserEntity create(@RequestBody UserEntity user) {
+
+    }
 
 }
