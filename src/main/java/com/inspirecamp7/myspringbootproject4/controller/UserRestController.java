@@ -1,19 +1,22 @@
 package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/users")
+@RequiredArgsConstructor // Constructor Injection을 사용하고 , 변수를 final로 선언하면 롬복이 자동생성해준다. 개쩐다.
 public class UserRestController {
     private final UserRepository userRepository; //선언만 한다고 의존성이 주입되지않는다.
     //세터 인젝션으로 하면 mock객체로 테스트 작성하는데에 불편함이 있다?
 
     // Constructor Injection
-    public UserRestController(UserRepository userRepository) {
-        System.out.println("UserRestController  가 생성자 주입 방식으로 userRepository을 받았다 = " + userRepository.getClass().getName());
-        this.userRepository = userRepository;
-    }
+//    public UserRestController(UserRepository userRepository) {
+//        System.out.println("UserRestController  가 생성자 주입 방식으로 userRepository을 받았다 = " + userRepository.getClass().getName());
+//        this.userRepository = userRepository;
+//    }
+
 }
