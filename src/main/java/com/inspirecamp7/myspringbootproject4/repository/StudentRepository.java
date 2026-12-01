@@ -14,5 +14,5 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
     List<Student> findByStudentName(String name);
 
-    Long id(Long id);
+
 }
