@@ -67,9 +67,13 @@ public class StudentService {
     public StudentDTO.Response updateStudent(Long id, StudentDTO.Request request) {
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "student", "id", id));
-        if (!studentRepository.existsByStudentNumber(request.getStudentNumber())) {
-            throw new BusinessException(ErrorCode.STUDENT_NUMBER_DUPLICATE, request.getStudentNumber());
+        if (!student.getStudentNumber().equals(request.getStudentNumber())
+                && studentRepository.existsByStudentNumber(
+                request.getStudentNumber())) {
 
+            throw new BusinessException(
+                    ErrorCode.STUDENT_NUMBER_DUPLICATE,
+                    request.getStudentNumber());
         }
         student.setStudentName(request.getName());
         student.setStudentNumber(request.getStudentNumber());
