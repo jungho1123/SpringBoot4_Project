@@ -5,7 +5,6 @@ import com.inspirecamp7.myspringbootproject4.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.Required;
-import org.jspecify.annotations.NonNull;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,21 +21,15 @@ public class UserRestController {
 
     }
 
-    private @NonNull UserEntity createUserEntity(UserEntity user) {
-        return userService.createUserEntity(user);
-    }
 
     @GetMapping
     public List<UserEntity> findUsers() {
         return userService.getUserEntities();
     }
 
-    private List<UserEntity> getUserEntities() {
-        return userService.getUserEntities();
-    }
 
     @GetMapping("/{id}")
-    public UserEntity getUserById(@PathVariable @Required Long id ) {
+    public UserEntity getUserById(@PathVariable @Required Long id) {
         return userService.getUserEntityById(id);
     }
 
@@ -45,28 +38,19 @@ public class UserRestController {
         return userService.getUserEntityByEmail(email);
     }
 
-    private @NonNull UserEntity getUserEntityByEmail(String email) {
-        return userService.getUserEntityByEmail(email);
-    }
 
     @GetMapping("/search")
     public List<UserEntity> searchUsers(@RequestParam @NotBlank String name) {
         return userService.getUserEntityListBySearchName(name);
     }
 
-    private List<UserEntity> getUserEntityListBySearchName(String name) {
-        return userService.getUserEntityListBySearchName(name);
-    }
 
     @PatchMapping("/{email}/")
-    public UserEntity updateUser(@PathVariable @NotBlank String email , @RequestBody UserEntity userDetail) {
+    public UserEntity updateUser(@PathVariable @NotBlank String email, @RequestBody UserEntity userDetail) {
 
         return userService.patchUser(email, userDetail);
     }
 
-    private @NonNull UserEntity patchUser(String email, UserEntity userDetail) {
-        return userService.patchUser(email, userDetail);
-    }
 
 }
 
