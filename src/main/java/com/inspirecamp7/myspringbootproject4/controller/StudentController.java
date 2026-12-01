@@ -6,10 +6,9 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -21,6 +20,19 @@ public class StudentController {
     public ResponseEntity<StudentDTO.Response> createStudent(@RequestBody  @Valid StudentDTO.Request request){
         StudentDTO.Response createdStudent = studentService.createStudent(request);
         return new ResponseEntity<>(createdStudent, HttpStatus.CREATED);
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<StudentDTO.Response> getStudentById(@RequestParam @Valid Long id){
+        return ResponseEntity.ok(studentService.getStudentById(id));
+    }
+    @GetMapping("/number/{studentNumber}")
+    public ResponseEntity<StudentDTO.Response> getStudentByNumber(@PathVariable @Valid String studentNumber){
+        return ResponseEntity.ok(studentService.getStudentByNumber(studentNumber));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<StudentDTO.Response>> findAllStudents(){
+        return new ResponseEntity<>(studentService.getAllStudents(),HttpStatus.OK);
     }
 
 
