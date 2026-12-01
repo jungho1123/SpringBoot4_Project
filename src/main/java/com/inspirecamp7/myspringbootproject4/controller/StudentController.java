@@ -22,7 +22,7 @@ public class StudentController {
         return new ResponseEntity<>(createdStudent, HttpStatus.CREATED);
     }
     @GetMapping("/{id}")
-    public ResponseEntity<StudentDTO.Response> getStudentById(@RequestParam @Valid Long id){
+    public ResponseEntity<StudentDTO.Response> getStudentById(@PathVariable @Valid Long id){
         return ResponseEntity.ok(studentService.getStudentById(id));
     }
     @GetMapping("/number/{studentNumber}")
