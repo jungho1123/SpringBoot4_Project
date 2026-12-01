@@ -13,4 +13,6 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     boolean existsByStudentNumber(String studentNumber);
 
     List<Student> findByStudentName(String name);
+
+    Long id(Long id);
 }
