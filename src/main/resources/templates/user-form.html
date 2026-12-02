@@ -1,0 +1,25 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ko" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title th:text="${userId == null ? '사용자 등록' : '사용자 수정'}">사용자 관리</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h1 th:text="${userId == null ? '사용자 등록' : '사용자 수정'}">사용자 관리</h1>-->
+<!--<form method="post" th:object="${user}"-->
+<!--      th:action="${userId == null} ? @{/users/signup} : @{/users/edit/{id}(id=${userId})}">-->
+<!--    <p>-->
+<!--        <label for="name">이름</label>-->
+<!--        <input type="text" th:field="*{name}" required>-->
+<!--        <span th:errors="*{name}"></span>-->
+<!--    </p>-->
+<!--    <p>-->
+<!--        <label for="email">이메일</label>-->
+<!--        <input type="email" th:field="*{email}" required>-->
+<!--        <span th:errors="*{email}"></span>-->
+<!--    </p>-->
+<!--    <button type="submit">저장</button>-->
+<!--    <a th:href="@{/users/index}">목록</a>-->
+<!--</form>-->
+<!--</body>-->
+<!--</html>-->

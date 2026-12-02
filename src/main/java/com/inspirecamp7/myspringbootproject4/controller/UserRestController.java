@@ -2,9 +2,11 @@ package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.Required;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,7 +18,7 @@ public class UserRestController {
     private final UserService userService;
 
     @PostMapping
-    public UserEntity create(@RequestBody UserEntity user) {
+    public UserEntity create(@Valid @RequestBody UserEntity user) {
         return userService.createUserEntity(user);
 
     }
@@ -49,6 +51,12 @@ public class UserRestController {
     public UserEntity updateUser(@PathVariable @NotBlank String email, @RequestBody UserEntity userDetail) {
 
         return userService.patchUser(email, userDetail);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return ResponseEntity.ok("Id = " + id + " User가 삭제 되었습니다.");
     }
 
 

@@ -6,6 +6,7 @@ import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 
@@ -44,9 +45,23 @@ public class UserService {
 
     @Transactional
     public UserEntity patchUser(String email, UserEntity userDetail) {
-        UserEntity userByEmail = userRepository.findByEmail(email)
-                .orElseThrow(() -> new BusinessException("user not found", HttpStatus.NOT_FOUND));
+        UserEntity userByEmail = getUserEntityByEmail(email);
+        if (!StringUtils.hasLength(userDetail.getName())) {
+            throw new BusinessException("Name(이름)은 필수 입력 항목입니다.", HttpStatus.BAD_REQUEST);
+        }
         userByEmail.setName(userDetail.getName());
-        return createUserEntity(userByEmail);
+        return userByEmail;
+    }
+
+    @Transactional
+    public void updateUser(Long id, UserEntity userDetail) {
+        UserEntity user = getUserEntityById(id);
+        user.setName(userDetail.getName());
+        user.setEmail(userDetail.getEmail());
+    }
+
+    @Transactional
+    public void deleteUser(Long id) {
+        userRepository.delete(getUserEntityById(id));
     }
 }
