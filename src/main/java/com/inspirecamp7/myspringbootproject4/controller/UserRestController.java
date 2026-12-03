@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.NotBlank;
 import org.apache.logging.log4j.core.config.plugins.validation.constraints.Required;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,13 +24,13 @@ public class UserRestController {
 
     }
 
-
+	@PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     @GetMapping
     public List<UserEntity> findUsers() {
         return userService.getUserEntities();
     }
 
-
+	@PreAuthorize("hasAnyAuthority('ROLE_USER')")
     @GetMapping("/{id}")
     public UserEntity getUserById(@PathVariable @Required Long id) {
         return userService.getUserEntityById(id);
