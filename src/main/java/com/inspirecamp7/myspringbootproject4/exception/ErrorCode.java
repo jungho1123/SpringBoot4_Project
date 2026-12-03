@@ -7,25 +7,23 @@ import org.springframework.http.HttpStatus;
 @Getter
 @RequiredArgsConstructor
 public enum ErrorCode {
-    // Common errors - 공통으로 사용할 수 있는 일반적인 에러 코드
-    RESOURCE_NOT_FOUND("%s not found with %s: %s", HttpStatus.NOT_FOUND),
-    RESOURCE_DUPLICATE("%s already exists with %s: %s", HttpStatus.CONFLICT),
-    RESOURCE_ALREADY_EXISTS("%s already exists: %s", HttpStatus.CONFLICT),
+	// Common errors - 공통으로 사용할 수 있는 일반적인 에러 코드
+	//Book not found with ISBN: 9788956746425
+	RESOURCE_NOT_FOUND("%s not found with %s: %s", HttpStatus.NOT_FOUND),
+	RESOURCE_DUPLICATE("%s already exists with %s: %s", HttpStatus.CONFLICT),
+	RESOURCE_ALREADY_EXISTS("%s already exists: %s", HttpStatus.CONFLICT),
 
-    // Student specific errors - 학생 관련 특수한 경우
-    STUDENT_NUMBER_DUPLICATE("Student already exists with student number: %s", HttpStatus.CONFLICT),
+	// Student specific errors - 학생 관련 특수한 경우
+	STUDENT_NUMBER_DUPLICATE("Student already exists with student number: %s", HttpStatus.CONFLICT),
 
-    // Book specific errors - 도서 관련 특수한 경우
-    ISBN_DUPLICATE("Book already exists with ISBN: %s", HttpStatus.CONFLICT),
+	// Book specific errors - 도서 관련 특수한 경우
+	ISBN_DUPLICATE("Book already exists with ISBN: %s", HttpStatus.CONFLICT);
 
-    USER_NOT_FOUND_BY_ID("User not found", HttpStatus.NOT_FOUND),
-    USER_NOT_FOUND_BY_EMAIL("user not found", HttpStatus.NOT_FOUND);
+	private final String messageTemplate;
+	private final HttpStatus httpStatus;
 
-    private final String messageTemplate;
-    private final HttpStatus httpStatus;
-
-    // ... 가변적인 아규먼트 (Variable Arguments)
-    public String formatMessage(Object... args) {
-        return String.format(messageTemplate, args);
-    }
+	// ... 가변적인 아규먼트 (Variable Arguments)
+	public String formatMessage(Object... args) {
+		return String.format(messageTemplate, args);
+	}
 }
