@@ -1,19 +1,24 @@
 package com.inspirecamp7.myspringbootproject4.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
+import lombok.*;
 
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "student_details")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Getter
+@Setter
 public class StudentDetail {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "student_detail_id")
 	private Long id;
 
-	@Column(nullable = false)
+	@Column
 	private String address;
 
 	@Column(nullable = false,unique = true)
