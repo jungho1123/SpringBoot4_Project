@@ -9,7 +9,9 @@ import java.util.Collection;
 import java.util.List;
 
 import static java.util.stream.Collectors.toList;
-
+/**
+ * UserInfoUserDetails  가 하는거  인증용 사용자 정보 제공
+ */
 public class UserInfoUserDetails implements UserDetails {
 
 	private String email;

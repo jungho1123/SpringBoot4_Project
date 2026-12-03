@@ -8,7 +8,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
-
+/**
+ * UserInfoUserDetailsService 가 하는거  사용자 조회 및 변환
+ */
 @Service
 public class UserInfoUserDetailsService implements UserDetailsService {
 	@Autowired

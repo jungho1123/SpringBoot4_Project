@@ -18,6 +18,9 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
+/**
+ * SecurityConfig 가 하는거 보안 설정 및 Bean 등록
+ */
 @Configuration
 //웹시큐리티(인증) 활성화
 @EnableWebSecurity
@@ -47,6 +50,7 @@ public class SecurityConfig {
 //    }
 
 	@Bean
+	//Spring Security에게 사용자 정보를 조회할 때 어떤 구현체를 사용할 것인지 알려준다.
 	public UserDetailsService userDetailsService() {
 		return new UserInfoUserDetailsService();
 	}
