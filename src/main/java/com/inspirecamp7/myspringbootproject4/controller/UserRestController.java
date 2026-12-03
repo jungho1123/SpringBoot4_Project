@@ -58,6 +58,12 @@ public class UserRestController {
         userService.deleteUser(id);
         return ResponseEntity.ok("Id = " + id + " User가 삭제 되었습니다.");
     }
+	//인증 없이 접근 가능한 메서드
+	@GetMapping("/welcome")
+	public String welcome() {
+		return "Welcome to the Spring Boot Project 4!";
+	}
+	//인증이 필요한 메서드 TODO
 
 
 }
