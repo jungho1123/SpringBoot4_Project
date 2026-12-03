@@ -2,6 +2,7 @@ package com.inspirecamp7.myspringbootproject4.service;
 
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
+import com.inspirecamp7.myspringbootproject4.exception.ErrorCode;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
