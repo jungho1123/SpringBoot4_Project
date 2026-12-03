@@ -27,7 +27,7 @@ public class StudentController {
     }
     @GetMapping("/number/{studentNumber}")
     public ResponseEntity<StudentDTO.Response> getStudentByNumber(@PathVariable @Valid String studentNumber){
-        return ResponseEntity.ok(studentService.getStudentByNumber(studentNumber));
+        return ResponseEntity.ok(studentService.getStudentByStudentNumber(studentNumber));
     }
 
     @GetMapping
