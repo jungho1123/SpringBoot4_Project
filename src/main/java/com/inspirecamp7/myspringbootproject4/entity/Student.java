@@ -18,4 +18,9 @@ public class Student {
     private String studentName;
     @Column(nullable = false,unique = true)
     private String  studentNumber;
+
+	@OneToOne(fetch = FetchType.LAZY,
+		mappedBy = "student",
+		cascade = CascadeType.ALL) // life 사이클을 동일하게 가져가겠다
+	private StudentDetail studentDetail;
 }
