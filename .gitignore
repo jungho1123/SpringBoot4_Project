@@ -1,4 +1,6 @@
 HELP.md
+/docs/
+/src/main/java/com/inspirecamp7/myspringbootproject4/exceptionV2/
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/

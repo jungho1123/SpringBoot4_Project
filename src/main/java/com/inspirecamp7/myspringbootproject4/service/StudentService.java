@@ -3,11 +3,9 @@ package com.inspirecamp7.myspringbootproject4.service;
 
 import com.inspirecamp7.myspringbootproject4.controller.dto.StudentDTO;
 import com.inspirecamp7.myspringbootproject4.entity.Student;
-import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.exception.ErrorCode;
 import com.inspirecamp7.myspringbootproject4.repository.StudentRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +16,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class StudentService {
     private final StudentRepository studentRepository;
+    private final BusinessExceptionFactory exceptionFactory;
 
     //    public StudentService(StudentRepository studentRepository) {
 //        this.studentRepository = studentRepository;
@@ -26,7 +25,7 @@ public class StudentService {
     public StudentDTO.Response createStudent(StudentDTO.Request request) {
         // 학생의 학번은 중복 되면 안된다
         if (studentRepository.existsByStudentNumber(request.getStudentNumber())) {
-            throw new BusinessException(
+            throw exceptionFactory.create(
                     ErrorCode.STUDENT_NUMBER_DUPLICATE,
                     request.getStudentNumber());
         }
@@ -43,14 +42,14 @@ public class StudentService {
     // id 로 1명의 학생 조회
     public StudentDTO.Response getStudentById(Long id) {
         Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "student", "id", id));
+                .orElseThrow(() -> exceptionFactory.create(ErrorCode.RESOURCE_NOT_FOUND, "student", "id", id));
         return StudentDTO.Response.fromEntity(student);
     }
 
     // 학번으로 1명의 학생 조회
     public StudentDTO.Response getStudentByNumber(String studentNumber) {
         Student student = studentRepository.findByStudentNumber(studentNumber)
-                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "student", "studentNumber", studentNumber));
+                .orElseThrow(() -> exceptionFactory.create(ErrorCode.RESOURCE_NOT_FOUND, "student", "studentNumber", studentNumber));
         return StudentDTO.Response.fromEntity(student);
     }
 
@@ -66,12 +65,12 @@ public class StudentService {
     @Transactional
     public StudentDTO.Response updateStudent(Long id, StudentDTO.Request request) {
         Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "student", "id", id));
+                .orElseThrow(() -> exceptionFactory.create(ErrorCode.RESOURCE_NOT_FOUND, "student", "id", id));
         if (!student.getStudentNumber().equals(request.getStudentNumber())
                 && studentRepository.existsByStudentNumber(
                 request.getStudentNumber())) {
 
-            throw new BusinessException(
+            throw exceptionFactory.create(
                     ErrorCode.STUDENT_NUMBER_DUPLICATE,
                     request.getStudentNumber());
         }
@@ -83,7 +82,7 @@ public class StudentService {
     @Transactional
     public void deleteStudent(Long id) {
         if (!studentRepository.existsById(id)) {
-            throw new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "student", "id", id);
+            throw exceptionFactory.create(ErrorCode.RESOURCE_NOT_FOUND, "student", "id", id);
         }
         studentRepository.deleteById(id);
     }

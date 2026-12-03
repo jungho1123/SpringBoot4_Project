@@ -16,7 +16,10 @@ public enum ErrorCode {
     STUDENT_NUMBER_DUPLICATE("Student already exists with student number: %s", HttpStatus.CONFLICT),
 
     // Book specific errors - 도서 관련 특수한 경우
-    ISBN_DUPLICATE("Book already exists with ISBN: %s", HttpStatus.CONFLICT);
+    ISBN_DUPLICATE("Book already exists with ISBN: %s", HttpStatus.CONFLICT),
+
+    USER_NOT_FOUND_BY_ID("User not found", HttpStatus.NOT_FOUND),
+    USER_NOT_FOUND_BY_EMAIL("user not found", HttpStatus.NOT_FOUND);
 
     private final String messageTemplate;
     private final HttpStatus httpStatus;
