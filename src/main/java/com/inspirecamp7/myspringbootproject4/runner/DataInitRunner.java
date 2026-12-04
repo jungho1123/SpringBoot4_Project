@@ -81,20 +81,20 @@ public class DataInitRunner implements CommandLineRunner {
 			LocalDate.of(1998, 9, 10)
 		);
 
-		//email과 phonenumber 만 가진 StuentDetail 객체생성하기
-		StudentDetail detail8 = StudentDetail.builder()
-			.phoneNumber("010-6789-0789")
-			.email("helen@example.com")
-			.build();
+//		//email과 phonenumber 만 가진 StuentDetail 객체생성하기
+//		StudentDetail detail8 = StudentDetail.builder()
+//			.phoneNumber("010-6789-0789")
+//			.email("helen@example.com")
+//			.build();
 
 		// Student without detail (Computer Science)
 		Student student8 = Student.builder()
-			.studentName("Helen Lee")
+			.name("Helen Lee")
 			.studentNumber("CS003")
-			.studentDetail(detail8)
+			//.studentDetail(detail8)
 			.build();
 
-		detail8.setStudent(student8);
+//		detail8.setStudent(student8);
 
 		List<Student> students = studentRepository.saveAll(
 			List.of(student1, student2, student3, student4, student5, student6, student7, student8)
@@ -114,7 +114,7 @@ public class DataInitRunner implements CommandLineRunner {
 			.build();
 		//Student
 		Student student = Student.builder()
-			.studentName(name)
+			.name(name)
 			.studentNumber(studentNumber)
 			//양방향 연관관계 설정 Student 객체와 StudentDetail 객체를 연결
 			.studentDetail(detail)
