@@ -29,4 +29,9 @@ public class Student {
 		cascade = CascadeType.ALL)
 	private StudentDetail studentDetail;
 
+	//n:1 student와 department 관계에서 n쪽에 해당하는 student에 fk 를 가지고 있어야한다
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "department_id")
+	private Department department;
+
 }
