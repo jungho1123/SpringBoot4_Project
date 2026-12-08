@@ -1,6 +1,5 @@
 package com.inspirecamp7.myspringbootproject4.repository;
 
-
 import com.inspirecamp7.myspringbootproject4.entity.Department;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,6 +31,9 @@ public interface DepartmentRepository extends JpaRepository<Department, Long> {
 		+ "FROM Department d LEFT JOIN d.students s "
 		+ "GROUP BY d.id, d.name, d.code",
 		countQuery = "SELECT COUNT(d) FROM Department d")
+//    @Query(value = "SELECT d.id AS id, d.name AS name, d.code AS code, COUNT(s) AS studentCount "
+//            + "FROM Department d LEFT JOIN d.students s "
+//            + "GROUP BY d.id, d.name, d.code")
 	Page<DepartmentSummary> findAllSummaries(Pageable pageable);
 
 	//--------------------------------------------------------------------
@@ -47,6 +49,16 @@ public interface DepartmentRepository extends JpaRepository<Department, Long> {
 	@Query(value = "SELECT d FROM Department d LEFT JOIN FETCH d.students",
 		countQuery = "SELECT COUNT(d) FROM Department d")
 	Page<Department> findAllWithStudentsPaged(Pageable pageable);
+
+	/**
+	 * (A)에 대한 해결책 - (C) 학과만 페이징 + students 는 batch 로딩.
+	 * 컬렉션을 조인하지 않으므로 행이 늘어나지 않고, SQL 에 limit/offset 이 붙는다.
+	 * students 는 지연로딩 되며, 처음 접근할 때 default_batch_fetch_size 만큼 묶어서 IN 쿼리 한 번으로 가져온다.
+	 */
+	@Query(value = "SELECT d FROM Department d",
+		countQuery = "SELECT COUNT(d) FROM Department d")
+	Page<Department> findAllPaged(Pageable pageable);
+
 
 	/**
 	 * (B) FETCH 를 뺀 일반 JOIN + 페이징.
