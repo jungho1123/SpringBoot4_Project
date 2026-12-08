@@ -73,6 +73,12 @@ public class DepartmentService {
 			.map(DepartmentDTO.Response::fromEntity);
 	}
 
+	//(해결책 A&B를 해결한다 )
+	public Page<DepartmentDTO.Response> getAllDepartmentsBatchPaged(Pageable pageable) {
+		return departmentRepository.findAllPaged(pageable)
+			.map(DepartmentDTO.Response::fromEntity);
+	}
+
 	public DepartmentDTO.Response getDepartmentById(Long id) {
 		Department department = departmentRepository.findByIdWithStudents(id)
 			.orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
