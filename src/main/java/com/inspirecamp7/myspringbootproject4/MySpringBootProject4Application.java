@@ -3,6 +3,8 @@ package com.inspirecamp7.myspringbootproject4;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import tools.jackson.databind.ObjectMapper;
 
 @SpringBootApplication
 public class MySpringBootProject4Application {
@@ -13,4 +15,6 @@ public class MySpringBootProject4Application {
         application.setWebApplicationType(WebApplicationType.SERVLET);
         application.run(args);
     }
+
+
 }

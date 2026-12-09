@@ -12,6 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,6 +20,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/departments")
 @RequiredArgsConstructor
+@PreAuthorize("hasAnyAuthority('ROLE_USER','ROLE_ADMIN')")
 public class DepartmentController {
 
 	private final DepartmentService departmentService;
@@ -92,14 +94,14 @@ public class DepartmentController {
 		List<StudentDTO.Response> students = studentService.getStudentsByDepartmentId(id);
 		return ResponseEntity.ok(students);
 	}
-
+	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
 	@PostMapping
 	public ResponseEntity<DepartmentDTO.Response> createDepartment(@Valid @RequestBody
 																   DepartmentDTO.Request request) {
 		DepartmentDTO.Response createdDepartment = departmentService.createDepartment(request);
 		return new ResponseEntity<>(createdDepartment, HttpStatus.CREATED);
 	}
-
+	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
 	@PutMapping("/{id}")
 	public ResponseEntity<DepartmentDTO.Response> updateDepartment(
 		@PathVariable Long id,
@@ -107,7 +109,7 @@ public class DepartmentController {
 		DepartmentDTO.Response updatedDepartment = departmentService.updateDepartment(id, request);
 		return ResponseEntity.ok(updatedDepartment);
 	}
-
+	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteDepartment(@PathVariable Long id) {
 		departmentService.deleteDepartment(id);
