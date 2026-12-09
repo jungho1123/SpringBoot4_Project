@@ -29,7 +29,7 @@ public class StudentController {
 	}
 
 	// 페이징 처리 없는 학생 목록 조회
-	@GetMapping
+	@GetMapping("/paged/")
 	public ResponseEntity<List<StudentDTO.Response>> getAllStudents() {
 		List<StudentDTO.Response> students = studentService.getAllStudents();
 		return ResponseEntity.ok(students);
