@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -33,7 +34,7 @@ public class JwtService {
 
     //널리 알려진/샘플/이 저장소에 커밋된 실습용 기본값. 운영에서 쓰면 즉시 위조 위험.
     private static final Set<String> KNOWN_WEAK_SECRETS = Set.of(
-            "5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437", // 실습용 기본값(리포지토리 공개)
+            "89a832c670097a040233eb772a6d01ae04fc22de7630676a8730d9c2c78be235", // 실습용 기본값(리포지토리 공개)
             "secret", "changeit", "your-256-bit-secret", "mySecretKey"
     );
 
