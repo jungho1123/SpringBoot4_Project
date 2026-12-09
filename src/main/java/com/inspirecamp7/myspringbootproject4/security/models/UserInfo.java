@@ -1,10 +1,13 @@
 package com.inspirecamp7.myspringbootproject4.security.models;
 
-import jakarta.persistence.Column;
+import jakarta.persistence.*;
 
 import java.util.Arrays;
-
+@Entity
 public class UserInfo {
+	@Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
 	@Column(nullable = false)
 	private String name;
