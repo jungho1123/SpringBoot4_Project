@@ -1,6 +1,8 @@
 package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.controller.dto.StudentDTO;
+import com.inspirecamp7.myspringbootproject4.security.annotaion.CurrentUser;
+import com.inspirecamp7.myspringbootproject4.security.models.UserInfo;
 import com.inspirecamp7.myspringbootproject4.service.StudentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -11,17 +13,19 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/students")
+@RequiredArgsConstructor
 @PreAuthorize("hasAnyAuthority('ROLE_USER','ROLE_ADMIN')")
 public class StudentController {
-    private final StudentService studentService;
+	private final StudentService studentService;
 
+	// 페이징 처리된 학생 목록 조회
 	@GetMapping("/paged")
 	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
 	public ResponseEntity<Page<StudentDTO.Response>> getAllStudentsPaged(
@@ -32,40 +36,48 @@ public class StudentController {
 	}
 
 	// 페이징 처리 없는 학생 목록 조회
-	@GetMapping("/paged/")
+	@GetMapping
 	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
 	public ResponseEntity<List<StudentDTO.Response>> getAllStudents() {
 		List<StudentDTO.Response> students = studentService.getAllStudents();
 		return ResponseEntity.ok(students);
 	}
 
+	@GetMapping("/{id}")
+	public ResponseEntity<StudentDTO.Response> getStudentById(@PathVariable Long id) {
+		StudentDTO.Response student = studentService.getStudentById(id);
+		return ResponseEntity.ok(student);
+	}
+
+	@GetMapping("/number/{studentNumber}")
+	public ResponseEntity<StudentDTO.Response> getStudentByStudentNumber(@PathVariable String studentNumber) {
+		StudentDTO.Response student = studentService.getStudentByStudentNumber(studentNumber);
+		return ResponseEntity.ok(student);
+	}
 
 	@PostMapping
-    public ResponseEntity<StudentDTO.Response> createStudent(@RequestBody  @Valid StudentDTO.Request request){
-        StudentDTO.Response createdStudent = studentService.createStudent(request);
-        return new ResponseEntity<>(createdStudent, HttpStatus.CREATED);
-    }
-    @GetMapping("/{id}")
-    public ResponseEntity<StudentDTO.Response> getStudentById(@PathVariable @Valid Long id){
-        return ResponseEntity.ok(studentService.getStudentById(id));
-    }
-    @GetMapping("/number/{studentNumber}")
-    public ResponseEntity<StudentDTO.Response> getStudentByNumber(@PathVariable @Valid String studentNumber){
-        return ResponseEntity.ok(studentService.getStudentByStudentNumber(studentNumber));
-    }
+	public ResponseEntity<StudentDTO.Response> createStudent(
+		@Valid @RequestBody StudentDTO.Request request,
+//		@AuthenticationPrincipal(expression = "userInfo") UserInfo currentUser
+		@CurrentUser UserInfo currentUser
+	) {
+		StudentDTO.Response createdStudent = studentService.createStudent(request,currentUser);
+		return new ResponseEntity<>(createdStudent, HttpStatus.CREATED);
+	}
 
-    @GetMapping
-    public ResponseEntity<List<StudentDTO.Response>> findAllStudents(){
-        return new ResponseEntity<>(studentService.getAllStudents(),HttpStatus.OK);
-    }
-    @PutMapping("/{id}")
-    public ResponseEntity<StudentDTO.Response>updateStudent(@PathVariable @Valid Long id, @RequestBody @Valid StudentDTO.Request request){
-        return ResponseEntity.ok(studentService.updateStudent(id, request));
-    }
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteStudent(@PathVariable @Valid Long id){
-        studentService.deleteStudent(id);
-        return ResponseEntity.noContent().build();
-    }
+	@PutMapping("/{id}")
+	public ResponseEntity<StudentDTO.Response> updateStudent(
+		@PathVariable Long id,
+		@Valid @RequestBody StudentDTO.Request request) {
+		StudentDTO.Response updatedStudent = studentService.updateStudent(id, request);
+		return ResponseEntity.ok(updatedStudent);
+	}
+
+	@DeleteMapping("/{id}")
+	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
+	public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
+		studentService.deleteStudent(id);
+		return ResponseEntity.noContent().build();
+	}
 
 }
