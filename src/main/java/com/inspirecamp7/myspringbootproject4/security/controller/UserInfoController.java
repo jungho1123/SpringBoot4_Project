@@ -6,7 +6,7 @@ import com.inspirecamp7.myspringbootproject4.security.controller.dto.SignUpReque
 import com.inspirecamp7.myspringbootproject4.security.controller.dto.UserInfoResponse;
 import com.inspirecamp7.myspringbootproject4.security.jwt.JwtService;
 import com.inspirecamp7.myspringbootproject4.security.models.UserInfo;
-import com.inspirecamp7.myspringbootproject4.security.models.UserInfoRepository;
+import com.inspirecamp7.myspringbootproject4.security.repository.UserInfoRepository;
 import com.inspirecamp7.myspringbootproject4.security.models.UserInfoUserDetails;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -73,7 +73,8 @@ public class UserInfoController {
 
 		//인증에 성공하면 principal 에 UserInfoUserDetails 가 들어 있다
 		UserInfoUserDetails userDetails = (UserInfoUserDetails) authentication.getPrincipal();
-		String token = jwtService.generateToken(userDetails.getUsername());
+		String token = jwtService.createAccessToken(userDetails.getUsername(),userDetails.getUserInfo().getRoles());
+		String refreshToken = jwtService.createRefreshToken(userDetails.getUsername());
 		return ResponseEntity.ok(AuthResponse.of(token, jwtService.getAccessExpireSeconds(),
 			UserInfoResponse.from(userDetails)));
 	}

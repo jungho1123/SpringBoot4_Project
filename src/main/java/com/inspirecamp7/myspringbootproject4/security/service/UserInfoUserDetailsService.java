@@ -1,7 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.security.service;
 
 import com.inspirecamp7.myspringbootproject4.security.models.UserInfo;
-import com.inspirecamp7.myspringbootproject4.security.models.UserInfoRepository;
+import com.inspirecamp7.myspringbootproject4.security.repository.UserInfoRepository;
 import com.inspirecamp7.myspringbootproject4.security.models.UserInfoUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;

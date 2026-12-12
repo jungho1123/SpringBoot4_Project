@@ -1,7 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.security.runner;
 
 import com.inspirecamp7.myspringbootproject4.security.models.UserInfo;
-import com.inspirecamp7.myspringbootproject4.security.models.UserInfoRepository;
+import com.inspirecamp7.myspringbootproject4.security.repository.UserInfoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
